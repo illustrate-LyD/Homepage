@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-slot="night" data-look="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'self' https: http:;">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070B16">
+<title>Dong 个人主页</title>
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/icon48.png">
+<link rel="stylesheet" href="styles.css">
+<script src="boot.js"></script>
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+
+  <div class="top-tools" role="toolbar" aria-label="壁纸与设置">
+    <button type="button" id="slotBtn" aria-label="切换时段壁纸" title="切换时段壁纸">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 15.2 8 11.4l3.2 2.6 3.3-3.6 6 5.2" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/></svg>
+    </button>
+    <button type="button" id="setBtn" aria-label="打开设置" title="设置">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.8v2.1M12 18.1v2.1M3.8 12h2.1M18.1 12h2.1M6.2 6.2l1.5 1.5M16.3 16.3l1.5 1.5M17.8 6.2l-1.5 1.5M7.7 16.3l-1.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <main class="stage">
+    <header class="clock">
+      <div class="time" id="time">--:--</div>
+      <div class="date" id="date"></div>
+      <div class="world" id="world" aria-label="副时钟"></div>
+    </header>
+
+    <div class="search-module">
+      <div class="focus-mark" id="focusMark" aria-hidden="true"><span class="mark" id="focusMarkIcon"></span><span class="wm" id="focusMarkName">Google</span></div>
+      <div class="search-wrap">
+        <form class="search" id="search" role="search" autocomplete="off">
+          <button class="engine" type="button" id="engineBtn" aria-haspopup="listbox" aria-expanded="false">
+            <span class="mark" id="engineMark"></span>
+            <span id="engineName">Google</span>
+            <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.2 8 10l4-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="divider" aria-hidden="true"></span>
+          <input id="q" type="search" placeholder="在 Google 中搜索，或输入网址" aria-label="搜索或提问" autocomplete="off" spellcheck="false">
+          <button class="go" type="submit" aria-label="前往">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.2" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 3.4 3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+        </form>
+        <div class="engine-menu" id="engineMenu" role="listbox" aria-label="搜索与 AI 问话"></div>
+        <div class="suggest" id="suggest" role="listbox" aria-label="书签匹配"></div>
+      </div>
+      <div class="quick" id="quick" role="toolbar" aria-label="快速切换搜索与 AI 问话"></div>
+    </div>
+
+    <section class="board" id="board" aria-label="快捷入口"></section>
+  </main>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="设置">
+    <button class="close" type="button" id="closeSet" aria-label="关闭设置">✕</button>
+    <h2>设置</h2>
+    <p class="lead">副时钟、时段壁纸与入口备份</p>
+
+    <div class="sec">
+      <h3>副时钟</h3>
+      <div class="field">
+        <label for="clk1">副时钟 1</label>
+        <select id="clk1"></select>
+        <button class="switch" type="button" id="clk1on" aria-pressed="true" aria-label="显示副时钟 1"></button>
+      </div>
+      <div class="field">
+        <label for="clk2">副时钟 2</label>
+        <select id="clk2"></select>
+        <button class="switch" type="button" id="clk2on" aria-pressed="true" aria-label="显示副时钟 2"></button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>壁纸与时段轮换</h3>
+      <div class="toggle-row">
+        <span>按时间自动轮换壁纸（清晨 / 白天 / 黄昏 / 夜晚）</span>
+        <button class="switch" type="button" id="autoBtn" aria-pressed="true" aria-label="按时段自动轮换"></button>
+      </div>
+      <div class="slots" id="slots">
+        <button class="slot" type="button" data-slot="dawn" aria-pressed="false"><i class="thumb"></i><span>清晨</span></button>
+        <button class="slot" type="button" data-slot="day" aria-pressed="false"><i class="thumb"></i><span>白天</span></button>
+        <button class="slot" type="button" data-slot="dusk" aria-pressed="false"><i class="thumb"></i><span>黄昏</span></button>
+        <button class="slot" type="button" data-slot="night" aria-pressed="false"><i class="thumb"></i><span>夜晚</span></button>
+      </div>
+      <input class="act wall-url" id="wallUrl" type="url" placeholder="自定义壁纸 URL（https://…）" aria-label="自定义壁纸 URL">
+      <button class="act" type="button" id="uploadBtn">上传本地图片</button>
+      <input class="sr-only" id="wallFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" tabindex="-1" aria-hidden="true">
+      <div class="custom-thumb" id="customThumb"><i id="customThumbImg"></i><span id="customThumbLabel">自定义壁纸</span><button type="button" id="customClear">移除</button></div>
+      <div class="toggle-row minimal-row">
+        <span>极简纯色备用（关闭壁纸）</span>
+        <button class="switch" type="button" id="minimalBtn" aria-pressed="false" aria-label="极简纯色备用"></button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>快捷入口编辑与备份</h3>
+      <button class="act" type="button" id="manageBtn">管理入口：添加、编辑、删除、排序</button>
+      <div class="pair">
+        <button class="act" type="button" id="exportBtn">导出 JSON</button>
+        <button class="act" type="button" id="importBtn">导入 JSON</button>
+      </div>
+      <input class="sr-only" id="importFile" type="file" accept="application/json,.json" tabindex="-1" aria-hidden="true">
+      <button class="act danger" type="button" id="resetBtn">恢复默认设置</button>
+      <p class="note">备份包含入口、副时钟、壁纸时段与外观选择，只保存在本机。</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confirm" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirmText">
+    <div class="box">
+      <p id="confirmText"></p>
+      <div class="pair"><button type="button" id="confirmNo">取消</button><button type="button" id="confirmYes">确定</button></div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
