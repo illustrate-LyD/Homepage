@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "个人主页",
+  "version": "1.0.0",
+  "description": "极简毛玻璃个人浏览器主页（GitHub Pages & Chrome/Edge 新标签页）",
+  "chrome_url_overrides": { "newtab": "index.html" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  }
+}
