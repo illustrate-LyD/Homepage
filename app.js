@@ -1,5 +1,5 @@
 "use strict";
-/* Dong 个人主页 v4 — GitHub Pages + Chrome/Edge MV3 new-tab. No inline scripts, no eval. */
+/* 个人主页 v4 — GitHub Pages + Chrome/Edge MV3 new-tab. No inline scripts, no eval. */
 
 /* ---------- tiny DOM helpers (never inject HTML strings) ---------- */
 function el(tag, cls, text) {
@@ -884,7 +884,7 @@ function setDrawer(open) {
 /* ---------- backup ---------- */
 function exportBackup() {
   const data = {
-    app: "dong-personal-homepage",
+    app: "personal-homepage",
     version: 4,
     exportedAt: new Date().toISOString(),
     groups: GROUPS,
