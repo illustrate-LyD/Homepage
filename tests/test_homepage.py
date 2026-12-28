@@ -111,7 +111,7 @@ class TestManifest(unittest.TestCase):
         self.assertEqual(m["manifest_version"], 3)
         self.assertEqual(m["chrome_url_overrides"]["newtab"], "index.html")
         self.assertRegex(m["version"], r"^\d+\.\d+\.\d+$")
-        self.assertTrue(m["name"])
+        self.assertEqual(m["name"], "个人主页")
         self.assertTrue(m["description"])
         csp = m["content_security_policy"]["extension_pages"]
         self.assertIn("script-src 'self'", csp)
@@ -165,6 +165,10 @@ class TestHtml(unittest.TestCase):
         self.assertNotIn("unsafe-eval", csp)
         self.assertNotIn("frame-ancestors", csp)
         self.assertIn("default-src 'self'", csp)
+
+    def test_neutral_page_title(self):
+        self.assertIn("<title>个人主页</title>", self.html)
+        self.assertNotRegex(self.html, r"<title>[^<]*\s+个人主页</title>")
 
     def test_local_asset_references_exist(self):
         css = read("styles.css")
@@ -266,6 +270,48 @@ class TestAppJs(unittest.TestCase):
         # default load must not auto-focus the search box
         self.assertNotRegex(js, r'\$\("q"\)\.focus\(\);\s*\n\s*if \(params')
         self.assertNotIn('enterSearchFocus(true);\n}', js.split("/* ---------- init ---------- */")[1])
+
+    def test_neutral_header_and_app_id(self):
+        js = read("app.js")
+        self.assertTrue(js.startswith('"use strict";\n/* 个人主页 v4'))
+        self.assertIn('app: "personal-homepage"', js)
+        self.assertNotRegex(js, r'app:\s*"[^"]+-personal-homepage"')
+
+
+class TestBackupImport(unittest.TestCase):
+    def test_import_does_not_validate_app_field(self):
+        js = read("app.js")
+        body = js[js.index("function importBackupText("):]
+        body = body[:body.index("\n}\n")]
+        self.assertNotIn("data.app", body)
+        self.assertIn("data.version", body)
+        self.assertIn("validateGroups", body)
+
+    def test_legacy_backup_fixture_keeps_v4_shape(self):
+        fixture = {
+            "app": "legacy-personal-homepage",
+            "version": 4,
+            "groups": [
+                {"id": "common", "items": []},
+                {"id": "mail", "items": []},
+                {"id": "notes", "items": []},
+                {"id": "shop", "items": []},
+                {"id": "news", "regions": [
+                    {"region": "cn", "items": []},
+                    {"region": "intl", "items": []},
+                ]},
+                {"id": "media", "regions": [
+                    {"region": "cn", "items": []},
+                    {"region": "intl", "items": []},
+                ]},
+            ],
+        }
+        self.assertTrue(re.search(r"personal-homepage$", fixture["app"], re.I))
+        self.assertEqual(fixture["version"], 4)
+        self.assertEqual(len(fixture["groups"]), 6)
+        js = read("app.js")
+        self.assertIn('app: "personal-homepage"', js)
+        self.assertIn("function importBackupText(", js)
 
 
 if __name__ == "__main__":
